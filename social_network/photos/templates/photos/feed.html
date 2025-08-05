@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h1>Photo Feed</h1>
+  {% for photo in photos %}
+    <div>
+      <h2>{{ photo.title }}</h2>
+      <p>by {{ photo.author.username }}</p>
+      <img src="{{ photo.image.url }}" alt="{{ photo.title }}" width="500">
+    </div>
+  {% empty %}
+    <p>No photos have been uploaded yet.</p>
+  {% endfor %}
+{% endblock %}
